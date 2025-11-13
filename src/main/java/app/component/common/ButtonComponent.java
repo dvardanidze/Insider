@@ -16,6 +16,14 @@ public class ButtonComponent extends CommonComponent {
         browser.click(a);
     }
 
+    public <T> T click(Class<T> navigationClass) {
+        return browser.click(a, navigationClass);
+    }
+
+    public <T> T click(Class<T> navigationClass, int initializeWaitTime) {
+        return browser.click(a, navigationClass, initializeWaitTime);
+    }
+
     public void isVisible() {
         browser.isVisible(a);
     }
