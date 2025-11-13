@@ -1,22 +1,27 @@
 package utils;
 
 import app.page.MainPage;
+import app.page.Page;
 
-@SuppressWarnings("unchecked")
 public class CommonSteps<T> {
 
     protected MainPage mainPage;
-    protected final BrowserBridge browserBridge;
     protected Browser browser;
 
-    public CommonSteps(BrowserBridge browserBridge, MainPage mainPage) {
+    public CommonSteps(Browser browser, MainPage mainPage) {
         this.mainPage = mainPage;
-        this.browserBridge = browserBridge;
+        this.browser = browser;
     }
 
-    public T reloadPage() {
-        browserBridge.reloadPage();
-        return (T) this;
+    public CommonSteps(Browser browser, Page page) {
+        this.browser = browser;
+        if (page instanceof MainPage) {
+            this.mainPage = (MainPage) page;
+        }
+    }
+
+    public <P> P goToPage(String url, Class<P> navigationClass) {
+        return browser.goToPage(url, navigationClass);
     }
 
 }

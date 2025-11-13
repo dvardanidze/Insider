@@ -6,13 +6,13 @@ import utils.Browser;
 
 public class NavigationHeaderComponent extends Component {
 
-    public final ButtonComponent companyButton;
     public final ButtonComponent insiderLogo;
+    public final CompanyComponent companyComponent;
 
     public NavigationHeaderComponent(Browser browser) {
         super(browser);
-        companyButton = new ButtonComponent(browser, "//a[contains(text(), 'Company')]");
-        insiderLogo = new ButtonComponent(browser, "//nav[@id='navigation']//a//img[@src='https://useinsider.com/assets/img/logo-old.png']");
+        insiderLogo = new ButtonComponent(browser, "//nav[@id='navigation']//img[@alt= 'insider_logo']");
+        companyComponent = new CompanyComponent(browser);
 
     }
 
